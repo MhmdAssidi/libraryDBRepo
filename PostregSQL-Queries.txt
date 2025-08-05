@@ -1,0 +1,78 @@
+CREATE TABLE Authors (
+  author_id PRIMARY KEY,  -- AUTO-INCREMENTING author_id
+  name VARCHAR(255),
+  birth_date VARCHAR(255),
+  country VARCHAR(255),
+  
+);
+
+
+CREATE TABLE Books (
+  book_id PRIMARY KEY,  -- AUTO-INCREMENTING book_id
+  author_id INT,
+  isbn VARCHAR(255),
+  published_year DATE,
+  FOREIGN KEY (author_id) REFERENCES Authors(author_id) ON DELETE SET NULL
+);
+CREATE TABLE Borrowers (
+  borrower_id PRIMARY KEY,  -- AUTO-INCREMENTING borrower_id
+  name VARCHAR(255),
+  email VARCHAR(255),
+  phone VARCHAR(255),
+);
+
+CREATE TABLE Loans (
+  Loan_id PRIMARY KEY,  -- AUTO-INCREMENTING book_id
+  book_id INT,
+  borrower_id INT,
+   loan_date DATE,
+return_date DATE,
+returned Boolean,
+  FOREIGN KEY (book_id) REFERENCES Books(book_id) ON DELETE SET NULL
+FOREIGN KEY (borrower_id) REFERENCES Borrowers(borrower_id) ON DELETE SET NULL
+);
+
+
+//data population:
+INSERT INTO Books (isbn, published_year)
+VALUES ('Ford1', 1964);
+
+INSERT INTO Books (isbn, published_year)
+VALUES ('Ford2', 1974);
+
+INSERT INTO Books (isbn, published_year)
+VALUES ('Ford3', 1920);
+
+
+INSERT INTO Authors (name, birth_date)
+VALUES ('mhmd', 1-2-1964,'lebanon');
+
+INSERT INTO Authors (name, birth_date)
+VALUES ('assidi', 1-3-1964,'dubai');
+
+INSERT INTO Authors (name, birth_date)
+VALUES ('shadi', 1-4-1964,'france');
+
+INSERT INTO Borrowers (name,email,phone)
+VALUES ('mhmd', 'mhmd@gmail.com',70123456);
+
+INSERT INTO Borrowers (name,email,phone)
+VALUES ('ali', 'ali@gmail.com',70123459);
+
+INSERT INTO Borrowers (name,email,phone)
+VALUES ('fadi', 'fadi@gmail.com',70123456);
+
+
+INSERT INTO Loans (loan_return_date,returned)
+VALUES ('3-2-2021', '4-2-2021',false);
+INSERT INTO Loans (loan_return_date,returned)
+VALUES ('6-6-2024', '7-6-2022',true);
+INSERT INTO Loans (loan_return_date,returned)
+VALUES ('3-2-2025', '4-2-2023',false);
+
+//sql queries:
+
+1-SELECT book_id FROM Books b WHERE b.published_year=2022;
+2-SELECT loan_id FROM Loans l WHERE l.loan_date<CURRENT_DATE AND l.returned=false;
+3-SELECT book_id FROM loans l INNER JOIN Books b INNER JOIN Borrowers bo WHERE l.book_id=b.book_id AND bo.borrower_id=l.borrower_id;
+4-SELECT COUNT(book_id) FROM Books;
